@@ -1,0 +1,41 @@
+00:00 +0: loading test/member_moderation_test.dart
+00:00 +0: test/member_moderation_test.dart: A member can flag another report for privacy, retries are idempotent
+00:00 +1: test/member_moderation_test.dart: A member can flag another report for privacy, retries are idempotent
+00:00 +2: test/member_moderation_test.dart: A member can flag another report for privacy, retries are idempotent
+00:00 +3: test/member_moderation_test.dart: A member can flag another report for privacy, retries are idempotent
+00:00 +4: test/member_moderation_test.dart: A member can flag another report for privacy, retries are idempotent
+00:00 +5: test/member_moderation_test.dart: A member can flag another report for privacy, retries are idempotent
+00:00 +6: test/member_moderation_test.dart: A member can flag another report for privacy, retries are idempotent
+00:00 +7: test/member_moderation_test.dart: A member can flag another report for privacy, retries are idempotent
+00:00 +8: test/member_moderation_test.dart: A member can flag another report for privacy, retries are idempotent
+00:00 +9: test/member_moderation_test.dart: A member can flag another report for privacy, retries are idempotent
+00:00 +10: test/member_moderation_test.dart: A member can flag another report for privacy, retries are idempotent
+00:00 +11: test/member_moderation_test.dart: A member can flag another report for privacy, retries are idempotent
+00:00 +12: test/member_moderation_test.dart: A member can flag another report for privacy, retries are idempotent
+00:00 +13: test/member_moderation_test.dart: A member can flag another report for privacy, retries are idempotent
+00:00 +14: test/member_moderation_test.dart: A member can flag another report for privacy, retries are idempotent
+00:00 +15: test/member_moderation_test.dart: A member can flag another report for privacy, retries are idempotent
+00:00 +16: test/member_moderation_test.dart: A member can flag another report for privacy, retries are idempotent
+00:00 +17: test/member_moderation_test.dart: A member can flag another report for privacy, retries are idempotent
+00:00 +18: test/member_moderation_test.dart: A member can flag another report for privacy, retries are idempotent
+00:00 +19: test/member_moderation_test.dart: A member can flag another report for privacy, retries are idempotent
+00:00 +20: test/member_moderation_test.dart: A member can flag another report for privacy, retries are idempotent
+00:00 +21: test/member_moderation_test.dart: A member can flag another report for privacy, retries are idempotent
+00:00 +22: test/member_moderation_test.dart: A member can flag another report for privacy, retries are idempotent
+00:01 +23: test/member_moderation_test.dart: A member can flag another report for privacy, retries are idempotent
+00:01 +24: test/demo_test.dart: demo is explicitly labeled and opens the feed
+00:01 +25: test/administrator_test.dart: Moderator sign-in opens the review queue, pages and signs out
+00:01 +26: test/administrator_test.dart: Moderator sign-in opens the review queue, pages and signs out
+00:02 +27: test/administrator_test.dart: Moderator sign-in opens the review queue, pages and signs out
+00:02 +28: test/member_moderation_test.dart: Stale campus card cannot expose content after visibility changes
+00:02 +29: test/administrator_test.dart: Queue counts reports; hide with owner reason, search, restore and review activity
+00:03 +30: test/administrator_test.dart: Queue counts reports; hide with owner reason, search, restore and review activity
+00:03 +31: test/administrator_test.dart: A stale decision refreshes detail before the reviewer keeps it visible
+00:03 +32: test/administrator_test.dart: Public signup has no role picker and verified member opens the member home
+00:04 +33: test/administrator_test.dart: Restored member session ignores a stale locally saved moderator role
+00:04 +34: test/administrator_test.dart: Moderator authorization failure 401 removes loaded reports and reopens sign-in
+00:04 +35: test/administrator_test.dart: Moderator authorization failure 403 removes loaded reports and reopens sign-in
+00:04 +36: test/administrator_test.dart: Resuming rechecks access and ignores the previous session snapshot
+00:04 +37: test/administrator_test.dart: A malformed queue can be retried without rendering a broken report
+00:04 +38: test/administrator_test.dart: Temporary failure can retry the administrator report list
+00:05 +39: All tests passed!

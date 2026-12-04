@@ -1,0 +1,554 @@
+{
+  "serverVersion": "17.12",
+  "node": "v24.22.3",
+  "fixture": {
+    "activeListings": 10000,
+    "imageMetadata": 10000,
+    "users": 10,
+    "concurrentRequestsPerWave": 10,
+    "waves": 6,
+    "excludedWarmups": 6,
+    "dbPoolMax": 5
+  },
+  "scope": "Loopback HTTP client starting fetch to full JSON receipt and decode. Excludes fixture setup, login, photo bytes, device rendering, campus network and pre-run queries.",
+  "method": "Nearest-rank p50 and p95; milliseconds.",
+  "errors": 0,
+  "overTwoSeconds": 0,
+  "overThreeSeconds": 0,
+  "n": 60,
+  "p50": 54.9,
+  "p95": 236.2,
+  "max": 267.7,
+  "byQuery": [
+    {
+      "name": "no match",
+      "rows": 0,
+      "n": 10,
+      "p50": 17.5,
+      "p95": 60.5,
+      "max": 60.5
+    },
+    {
+      "name": "unique title fragment",
+      "rows": 1,
+      "n": 10,
+      "p50": 24.4,
+      "p95": 60.2,
+      "max": 60.2
+    },
+    {
+      "name": "keyword",
+      "rows": 2500,
+      "n": 10,
+      "p50": 62.6,
+      "p95": 171.9,
+      "max": 171.9
+    },
+    {
+      "name": "category and place",
+      "rows": 834,
+      "n": 10,
+      "p50": 51.7,
+      "p95": 166.5,
+      "max": 166.5
+    },
+    {
+      "name": "keyword, type, category, place, date",
+      "rows": 60,
+      "n": 10,
+      "p50": 26.6,
+      "p95": 62.9,
+      "max": 62.9
+    },
+    {
+      "name": "all active listings",
+      "rows": 10000,
+      "n": 10,
+      "p50": 219.4,
+      "p95": 267.7,
+      "max": 267.7
+    }
+  ],
+  "observations": [
+    {
+      "wave": 1,
+      "worker": 0,
+      "query": "no match",
+      "rows": 0,
+      "status": 200,
+      "ms": 17.51489600000059
+    },
+    {
+      "wave": 1,
+      "worker": 1,
+      "query": "unique title fragment",
+      "rows": 1,
+      "status": 200,
+      "ms": 24.397988000000623
+    },
+    {
+      "wave": 1,
+      "worker": 2,
+      "query": "keyword",
+      "rows": 2500,
+      "status": 200,
+      "ms": 68.48856799999885
+    },
+    {
+      "wave": 1,
+      "worker": 3,
+      "query": "category and place",
+      "rows": 834,
+      "status": 200,
+      "ms": 166.50052900000082
+    },
+    {
+      "wave": 1,
+      "worker": 4,
+      "query": "keyword, type, category, place, date",
+      "rows": 60,
+      "status": 200,
+      "ms": 28.839309000000867
+    },
+    {
+      "wave": 1,
+      "worker": 5,
+      "query": "all active listings",
+      "rows": 10000,
+      "status": 200,
+      "ms": 208.64789299999939
+    },
+    {
+      "wave": 1,
+      "worker": 6,
+      "query": "no match",
+      "rows": 0,
+      "status": 200,
+      "ms": 23.129955999998856
+    },
+    {
+      "wave": 1,
+      "worker": 7,
+      "query": "unique title fragment",
+      "rows": 1,
+      "status": 200,
+      "ms": 23.624337999999625
+    },
+    {
+      "wave": 1,
+      "worker": 8,
+      "query": "keyword",
+      "rows": 2500,
+      "status": 200,
+      "ms": 171.88323200000013
+    },
+    {
+      "wave": 1,
+      "worker": 9,
+      "query": "category and place",
+      "rows": 834,
+      "status": 200,
+      "ms": 117.79511899999852
+    },
+    {
+      "wave": 2,
+      "worker": 0,
+      "query": "unique title fragment",
+      "rows": 1,
+      "status": 200,
+      "ms": 24.842814999999973
+    },
+    {
+      "wave": 2,
+      "worker": 1,
+      "query": "keyword",
+      "rows": 2500,
+      "status": 200,
+      "ms": 62.889500999999655
+    },
+    {
+      "wave": 2,
+      "worker": 2,
+      "query": "category and place",
+      "rows": 834,
+      "status": 200,
+      "ms": 124.34454100000039
+    },
+    {
+      "wave": 2,
+      "worker": 3,
+      "query": "keyword, type, category, place, date",
+      "rows": 60,
+      "status": 200,
+      "ms": 58.7831929999993
+    },
+    {
+      "wave": 2,
+      "worker": 4,
+      "query": "all active listings",
+      "rows": 10000,
+      "status": 200,
+      "ms": 140.75078399999984
+    },
+    {
+      "wave": 2,
+      "worker": 5,
+      "query": "no match",
+      "rows": 0,
+      "status": 200,
+      "ms": 13.110741000000417
+    },
+    {
+      "wave": 2,
+      "worker": 6,
+      "query": "unique title fragment",
+      "rows": 1,
+      "status": 200,
+      "ms": 13.326425000001109
+    },
+    {
+      "wave": 2,
+      "worker": 7,
+      "query": "keyword",
+      "rows": 2500,
+      "status": 200,
+      "ms": 122.08280899999954
+    },
+    {
+      "wave": 2,
+      "worker": 8,
+      "query": "category and place",
+      "rows": 834,
+      "status": 200,
+      "ms": 54.22479799999928
+    },
+    {
+      "wave": 2,
+      "worker": 9,
+      "query": "keyword, type, category, place, date",
+      "rows": 60,
+      "status": 200,
+      "ms": 58.42231199999878
+    },
+    {
+      "wave": 3,
+      "worker": 0,
+      "query": "keyword",
+      "rows": 2500,
+      "status": 200,
+      "ms": 68.46965799999998
+    },
+    {
+      "wave": 3,
+      "worker": 1,
+      "query": "category and place",
+      "rows": 834,
+      "status": 200,
+      "ms": 16.80763499999921
+    },
+    {
+      "wave": 3,
+      "worker": 2,
+      "query": "keyword, type, category, place, date",
+      "rows": 60,
+      "status": 200,
+      "ms": 7.5787749999999505
+    },
+    {
+      "wave": 3,
+      "worker": 3,
+      "query": "all active listings",
+      "rows": 10000,
+      "status": 200,
+      "ms": 190.43854600000122
+    },
+    {
+      "wave": 3,
+      "worker": 4,
+      "query": "no match",
+      "rows": 0,
+      "status": 200,
+      "ms": 16.655597000000853
+    },
+    {
+      "wave": 3,
+      "worker": 5,
+      "query": "unique title fragment",
+      "rows": 1,
+      "status": 200,
+      "ms": 8.406166999999186
+    },
+    {
+      "wave": 3,
+      "worker": 6,
+      "query": "keyword",
+      "rows": 2500,
+      "status": 200,
+      "ms": 62.474638000001505
+    },
+    {
+      "wave": 3,
+      "worker": 7,
+      "query": "category and place",
+      "rows": 834,
+      "status": 200,
+      "ms": 64.11202400000002
+    },
+    {
+      "wave": 3,
+      "worker": 8,
+      "query": "keyword, type, category, place, date",
+      "rows": 60,
+      "status": 200,
+      "ms": 62.85014200000114
+    },
+    {
+      "wave": 3,
+      "worker": 9,
+      "query": "all active listings",
+      "rows": 10000,
+      "status": 200,
+      "ms": 220.27570099999866
+    },
+    {
+      "wave": 4,
+      "worker": 0,
+      "query": "category and place",
+      "rows": 834,
+      "status": 200,
+      "ms": 49.4492250000003
+    },
+    {
+      "wave": 4,
+      "worker": 1,
+      "query": "keyword, type, category, place, date",
+      "rows": 60,
+      "status": 200,
+      "ms": 15.291010000000824
+    },
+    {
+      "wave": 4,
+      "worker": 2,
+      "query": "all active listings",
+      "rows": 10000,
+      "status": 200,
+      "ms": 254.86189600000034
+    },
+    {
+      "wave": 4,
+      "worker": 3,
+      "query": "no match",
+      "rows": 0,
+      "status": 200,
+      "ms": 13.460996999998315
+    },
+    {
+      "wave": 4,
+      "worker": 4,
+      "query": "unique title fragment",
+      "rows": 1,
+      "status": 200,
+      "ms": 28.5007999999998
+    },
+    {
+      "wave": 4,
+      "worker": 5,
+      "query": "keyword",
+      "rows": 2500,
+      "status": 200,
+      "ms": 52.46001000000069
+    },
+    {
+      "wave": 4,
+      "worker": 6,
+      "query": "category and place",
+      "rows": 834,
+      "status": 200,
+      "ms": 24.104287000000113
+    },
+    {
+      "wave": 4,
+      "worker": 7,
+      "query": "keyword, type, category, place, date",
+      "rows": 60,
+      "status": 200,
+      "ms": 49.25208900000143
+    },
+    {
+      "wave": 4,
+      "worker": 8,
+      "query": "all active listings",
+      "rows": 10000,
+      "status": 200,
+      "ms": 267.69059500000003
+    },
+    {
+      "wave": 4,
+      "worker": 9,
+      "query": "no match",
+      "rows": 0,
+      "status": 200,
+      "ms": 24.49359100000038
+    },
+    {
+      "wave": 5,
+      "worker": 0,
+      "query": "keyword, type, category, place, date",
+      "rows": 60,
+      "status": 200,
+      "ms": 16.06615299999976
+    },
+    {
+      "wave": 5,
+      "worker": 1,
+      "query": "all active listings",
+      "rows": 10000,
+      "status": 200,
+      "ms": 214.3132800000003
+    },
+    {
+      "wave": 5,
+      "worker": 2,
+      "query": "no match",
+      "rows": 0,
+      "status": 200,
+      "ms": 14.075677999999243
+    },
+    {
+      "wave": 5,
+      "worker": 3,
+      "query": "unique title fragment",
+      "rows": 1,
+      "status": 200,
+      "ms": 54.85165699999925
+    },
+    {
+      "wave": 5,
+      "worker": 4,
+      "query": "keyword",
+      "rows": 2500,
+      "status": 200,
+      "ms": 62.5256100000006
+    },
+    {
+      "wave": 5,
+      "worker": 5,
+      "query": "category and place",
+      "rows": 834,
+      "status": 200,
+      "ms": 51.66765200000009
+    },
+    {
+      "wave": 5,
+      "worker": 6,
+      "query": "keyword, type, category, place, date",
+      "rows": 60,
+      "status": 200,
+      "ms": 26.590154999999868
+    },
+    {
+      "wave": 5,
+      "worker": 7,
+      "query": "all active listings",
+      "rows": 10000,
+      "status": 200,
+      "ms": 245.53991700000006
+    },
+    {
+      "wave": 5,
+      "worker": 8,
+      "query": "no match",
+      "rows": 0,
+      "status": 200,
+      "ms": 60.497207999998864
+    },
+    {
+      "wave": 5,
+      "worker": 9,
+      "query": "unique title fragment",
+      "rows": 1,
+      "status": 200,
+      "ms": 60.21734800000013
+    },
+    {
+      "wave": 6,
+      "worker": 0,
+      "query": "all active listings",
+      "rows": 10000,
+      "status": 200,
+      "ms": 236.1553649999987
+    },
+    {
+      "wave": 6,
+      "worker": 1,
+      "query": "no match",
+      "rows": 0,
+      "status": 200,
+      "ms": 30.446914000000106
+    },
+    {
+      "wave": 6,
+      "worker": 2,
+      "query": "unique title fragment",
+      "rows": 1,
+      "status": 200,
+      "ms": 21.031059000000823
+    },
+    {
+      "wave": 6,
+      "worker": 3,
+      "query": "keyword",
+      "rows": 2500,
+      "status": 200,
+      "ms": 58.767525999999634
+    },
+    {
+      "wave": 6,
+      "worker": 4,
+      "query": "category and place",
+      "rows": 834,
+      "status": 200,
+      "ms": 29.608706999999413
+    },
+    {
+      "wave": 6,
+      "worker": 5,
+      "query": "keyword, type, category, place, date",
+      "rows": 60,
+      "status": 200,
+      "ms": 15.290369999998802
+    },
+    {
+      "wave": 6,
+      "worker": 6,
+      "query": "all active listings",
+      "rows": 10000,
+      "status": 200,
+      "ms": 219.38631800000076
+    },
+    {
+      "wave": 6,
+      "worker": 7,
+      "query": "no match",
+      "rows": 0,
+      "status": 200,
+      "ms": 58.25854199999958
+    },
+    {
+      "wave": 6,
+      "worker": 8,
+      "query": "unique title fragment",
+      "rows": 1,
+      "status": 200,
+      "ms": 58.323138999998264
+    },
+    {
+      "wave": 6,
+      "worker": 9,
+      "query": "keyword",
+      "rows": 2500,
+      "status": 200,
+      "ms": 62.60631199999989
+    }
+  ]
+}

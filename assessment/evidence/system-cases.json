@@ -1,0 +1,56 @@
+[
+  {
+    "id": "S1",
+    "component": "Account creation and sessions",
+    "purpose": "Verify that a new member can register, sign in and sign out.",
+    "input": "Register a test YSU address. Try an invalid code and a login. Redeem the captured code, try it again, then sign out and sign back in.",
+    "expected": "Only the first valid redemption creates a usable account. Sign-out invalidates that session.",
+    "actual": "Pending login returned 401. Invalid and reused codes returned 400. Verification and sign-in succeeded. Sign-out returned 204, and the old session returned 401. A fresh login retained the member ID.",
+    "status": "Pass"
+  },
+  {
+    "id": "S2",
+    "component": "Reports and campus search",
+    "purpose": "Publish an item, find it from another account and correct its title.",
+    "input": "Create two found reports and one lost report. Search for notebook with Found, Books, Kilcawley and Nov. 20. Open its photo, change the title and reopen My reports.",
+    "expected": "Only the matching item appears. Its photo opens, and the owner’s saved edit remains visible.",
+    "actual": "Three reports returned 201. All filters together found only Course notebook. The photo was a JPEG. The edit returned 204 and My reports showed Course notebook revised.",
+    "status": "Pass"
+  },
+  {
+    "id": "S3",
+    "component": "Failed signup, posting and claim",
+    "purpose": "Reject ineligible input and prevent a declined claimant from entering chat.",
+    "input": "Register a non-YSU address. Submit invalid photo bytes. Try opening chat while a claim is pending and again after the finder rejects it.",
+    "expected": "Invalid requests create no report or eligible account. A pending or rejected claim opens no chat or handoff.",
+    "actual": "Outside-domain signup and the invalid photo both returned 400. The active report count stayed at three. Chat returned 404 before and after rejection, with zero approved handoffs.",
+    "status": "Pass"
+  },
+  {
+    "id": "S4",
+    "component": "Found report to confirmed return",
+    "purpose": "Take a found item from claim through private chat, unread count and history.",
+    "input": "Claim Found blue bottle. Approve, exchange two messages, mark an incoming message read, try chat as a third user, and confirm as each participant.",
+    "expected": "The participants can chat, reading clears their unread count, and only the second confirmation archives the report.",
+    "actual": "One pending review became an approved chat with two messages. Unread count went from 1 to 0. Third-party chat returned 404. Confirmations produced active, then resolved. Both histories included the bottle, and search excluded it.",
+    "status": "Pass"
+  },
+  {
+    "id": "S5",
+    "component": "Lost report to confirmed return",
+    "purpose": "Check that the finder and owner get the correct roles when the owner posts first.",
+    "input": "Respond to Lost blue bag as the finder. As its author, approve and read the meeting suggestion. Confirm first as the author, then as the finder.",
+    "expected": "The responder is the finder. The report author is the claimant. Both confirmations are required for history.",
+    "actual": "Response returned 201. Handoffs showed finder and claimant on the corresponding accounts. The author saw the welcome-desk message. First confirmation kept the listing active. The second resolved it and the author found it in history.",
+    "status": "Pass"
+  },
+  {
+    "id": "S6",
+    "component": "Administrator review and correction",
+    "purpose": "Follow a flagged report from review to correction, restoration and audit.",
+    "input": "Submit two flags. Check the queue in each role. Hide with a reason. As owner, replace the photo. Restore. Keep a later flag visible, then retry its submission.",
+    "expected": "One report enters review. Hiding removes campus access. Its owner can correct it, and admin decisions appear in Activity. A duplicate retry does not reopen the case.",
+    "actual": "Two flags made one queue item. Wrong roles returned 403. Hidden detail and photo returned 404 to a peer. The owner saw the reason and replaced the photo (204). Search showed the restored report. A later retry left the queue empty and Activity held three decisions.",
+    "status": "Pass"
+  }
+]

@@ -1,0 +1,41 @@
+Penguin Search | Final release component testing
+
+The component runner exercised the final Express app over loopback HTTP with PostgreSQL 17.12, schema migrations 001–015 and the restricted penguin_app database role. Three synthetic identities were used. The email transport was replaced by a local capture mailbox; the application’s generic “Gmail accepted” log line in captured output refers to this test transport. This is not an external delivery test. JPEG data came from an actual generated PNG processed by the production image pipeline.
+
+Component run
+
+Environment: 17.12 PostgreSQL; v24.22.3 Node; migrations 001-015. Runtime role penguin_app. Generated test images and local capture mailbox.
+Signup email: Gmail accepted the message for delivery.
+PASS A1 | 202 register, 200 verify, 200 sign-in; session role member.
+PASS A2 | 400 INVALID_VERIFICATION on the second redemption.
+PASS A3 | 400 INVALID_REGISTRATION; zero messages for the external address.
+Signup email: Gmail accepted the message for delivery.
+Signup email: Gmail accepted the message for delivery.
+PASS B1 | 201 created; one matching notebook; photo returned 200 with JPEG signature.
+PASS B2 | 200 with count 0 and an empty reports array.
+PASS B3 | 400 INVALID_DATE.
+PASS C1 | 201 pending; A’s received-claims count was 1 with the same claim ID.
+PASS C2 | 409 ALREADY_CLAIMED; received-claims count stayed 1.
+PASS C3 | 404 for the pending claim’s messages.
+PASS D1 | 201 sent; B read the exact text; unread count changed from 1 to 0.
+PASS D2 | 200 on retry; conversation still contained 1 message.
+PASS D3 | 404; no message text returned to C.
+PASS E1 | Two 201 flags; distinct queue count 1; report’s flag count 2.
+PASS E2 | Both decisions returned 200; one hide entry; owner saw “Cover the identifying detail.”.
+PASS E3 | 409 REVIEW_CHANGED; hidden detail 404; fresh restore 200 and C saw “Corrected notebook”.
+PASS F1 | 404 CLAIM_NOT_FOUND; C’s return history was empty.
+PASS F2 | Two 200 confirmations with one finder timestamp; active report; history count 0.
+PASS F3 | Listing resolved; no active Blue notebook; both A and B saw the return in history.
+SUMMARY 18/18 component cases passed across 6 components; 57 actual HTTP responses.
+
+Separate full backend test command
+
+node --test
+ℹ tests 193
+ℹ suites 0
+ℹ pass 193
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4158.639841

@@ -1,0 +1,11 @@
+UI_FIXTURE_READY http://127.0.0.1:8183/api
+00:00 +0: loading test/return_journey_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: Two students post a report, claim it, confirm return and open history through Flutter
+PASS F0 | New student created an account; wrong code showed an error; the code from the controlled inbox enabled sign-in and opened the member home.
+POST VALIDATION: [Add a photo of the item *, Item photo required.]
+PASS F1 | Empty form stayed on report screen with zero posts; completed form with a selected PNG created one active report.
+PASS F2 | Second student found the report, submitted private evidence, and the poster saw it and approved the claim.
+PASS F3 | Finder first saw the waiting state. After the recipient confirmed, both students saw Notebook from lecture under Returned and the home feed omitted it.
+00:13 +1: (tearDownAll)
+00:13 +1: All tests passed!

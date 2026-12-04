@@ -1,0 +1,182 @@
+[
+  {
+    "id": "A1",
+    "component": "Signup and sessions",
+    "purpose": "Activate a verified student",
+    "kind": "Normal",
+    "input": "Request a code for member A. Read it from the local capture mailbox, verify it and sign in.",
+    "expected": "Registration is accepted, verification succeeds and the member session opens.",
+    "actual": "202 register, 200 verify, 200 sign-in; session role member",
+    "status": "PASS"
+  },
+  {
+    "id": "A2",
+    "component": "Signup and sessions",
+    "purpose": "Prevent code reuse",
+    "kind": "Edge",
+    "input": "Use A’s successfully redeemed code a second time.",
+    "expected": "The one-time code is rejected.",
+    "actual": "400 INVALID_VERIFICATION on the second redemption",
+    "status": "PASS"
+  },
+  {
+    "id": "A3",
+    "component": "Signup and sessions",
+    "purpose": "Reject outside addresses",
+    "kind": "Error",
+    "input": "Submit an email ending in @example.org. Check the capture mailbox.",
+    "expected": "Registration fails and no code is delivered.",
+    "actual": "400 INVALID_REGISTRATION; zero messages for the external address",
+    "status": "PASS"
+  },
+  {
+    "id": "B1",
+    "component": "Report creation and search",
+    "purpose": "Find an uploaded report and photo",
+    "kind": "Normal",
+    "input": "Create a found Blue notebook with a PNG. Search its title, kind, location, category and date from B; open its photo.",
+    "expected": "The new report matches all filters and the stored photo opens.",
+    "actual": "201 created; one matching notebook; photo returned 200 with JPEG signature",
+    "status": "PASS"
+  },
+  {
+    "id": "B2",
+    "component": "Report creation and search",
+    "purpose": "Handle zero matches",
+    "kind": "Edge",
+    "input": "Search for NO-SUCH-ITEM in the same populated feed.",
+    "expected": "No matches returns a successful, empty list.",
+    "actual": "200 with count 0 and an empty reports array",
+    "status": "PASS"
+  },
+  {
+    "id": "B3",
+    "component": "Report creation and search",
+    "purpose": "Validate the search date",
+    "kind": "Error",
+    "input": "Search for the impossible date February 30, 2026.",
+    "expected": "The API returns a date validation error.",
+    "actual": "400 INVALID_DATE",
+    "status": "PASS"
+  },
+  {
+    "id": "C1",
+    "component": "Claims and review",
+    "purpose": "Deliver ownership evidence",
+    "kind": "Normal",
+    "input": "B submits an identifying detail for A’s found notebook. A opens Received claims.",
+    "expected": "One pending claim appears for the report creator.",
+    "actual": "201 pending; A’s received-claims count was 1 with the same claim ID",
+    "status": "PASS"
+  },
+  {
+    "id": "C2",
+    "component": "Claims and review",
+    "purpose": "Suppress duplicate claims",
+    "kind": "Edge",
+    "input": "B resubmits a claim for the same notebook before a decision.",
+    "expected": "The database and API allow only one claim from B on this listing.",
+    "actual": "409 ALREADY_CLAIMED; received-claims count stayed 1",
+    "status": "PASS"
+  },
+  {
+    "id": "C3",
+    "component": "Claims and review",
+    "purpose": "Protect unopened chats",
+    "kind": "Error",
+    "input": "Before approval, B requests the private conversation.",
+    "expected": "No chat can be opened for a pending claim.",
+    "actual": "404 for the pending claim’s messages",
+    "status": "PASS"
+  },
+  {
+    "id": "D1",
+    "component": "Conversation and unread badges",
+    "purpose": "Deliver and acknowledge a message",
+    "kind": "Normal",
+    "input": "A sends “Meet at the student center.” B checks unread count, opens chat and acknowledges that message.",
+    "expected": "B receives the text and the badge clears when the message is read.",
+    "actual": "201 sent; B read the exact text; unread count changed from 1 to 0",
+    "status": "PASS"
+  },
+  {
+    "id": "D2",
+    "component": "Conversation and unread badges",
+    "purpose": "Make message retries safe",
+    "kind": "Edge",
+    "input": "Retry A’s message using the same send key and identical text.",
+    "expected": "The retry succeeds once without duplicating the conversation entry.",
+    "actual": "200 on retry; conversation still contained 1 message",
+    "status": "PASS"
+  },
+  {
+    "id": "D3",
+    "component": "Conversation and unread badges",
+    "purpose": "Keep participants’ messages private",
+    "kind": "Error",
+    "input": "C opens the approved A–B chat using the same claim ID.",
+    "expected": "A third member cannot read it.",
+    "actual": "404; no message text returned to C",
+    "status": "PASS"
+  },
+  {
+    "id": "E1",
+    "component": "Administrator review",
+    "purpose": "Group flags on one listing",
+    "kind": "Normal",
+    "input": "A and C each flag B’s lost report. Open the administrator queue.",
+    "expected": "One report is queued with two flags.",
+    "actual": "Two 201 flags; distinct queue count 1; report’s flag count 2",
+    "status": "PASS"
+  },
+  {
+    "id": "E2",
+    "component": "Administrator review",
+    "purpose": "Record a hide exactly once",
+    "kind": "Edge",
+    "input": "Hide the report with a correction note. Repeat the identical decision and check the audit log.",
+    "expected": "The retry succeeds, records one decision, and the owner can read the note.",
+    "actual": "Both decisions returned 200; one hide entry; owner saw “Cover the identifying detail.”",
+    "status": "PASS"
+  },
+  {
+    "id": "E3",
+    "component": "Administrator review",
+    "purpose": "Reject stale decisions",
+    "kind": "Error",
+    "input": "B edits the hidden title. Try restoring with the administrator’s earlier version, then refresh and restore.",
+    "expected": "The stale decision fails. A current decision restores the edited report.",
+    "actual": "409 REVIEW_CHANGED; hidden detail 404; fresh restore 200 and C saw “Corrected notebook”",
+    "status": "PASS"
+  },
+  {
+    "id": "F1",
+    "component": "Return and history",
+    "purpose": "Restrict return confirmation",
+    "kind": "Error",
+    "input": "C tries to confirm the handoff belonging to A and B.",
+    "expected": "The endpoint rejects the request without recording a return.",
+    "actual": "404 CLAIM_NOT_FOUND; C’s return history was empty",
+    "status": "PASS"
+  },
+  {
+    "id": "F2",
+    "component": "Return and history",
+    "purpose": "Retain a single confirmation",
+    "kind": "Edge",
+    "input": "Only A confirms the return; A retries the same confirmation.",
+    "expected": "A’s timestamp is retained and the report stays active until B confirms.",
+    "actual": "Two 200 confirmations with one finder timestamp; active report; history count 0",
+    "status": "PASS"
+  },
+  {
+    "id": "F3",
+    "component": "Return and history",
+    "purpose": "Archive when both people confirm",
+    "kind": "Normal",
+    "input": "B supplies the second confirmation. Check active search and both participants’ histories.",
+    "expected": "Both confirmations archive the report and each participant can find it in history.",
+    "actual": "Listing resolved; no active Blue notebook; both A and B saw the return in history",
+    "status": "PASS"
+  }
+]

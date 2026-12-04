@@ -1,0 +1,37 @@
+[
+  {
+    "id": "UI-1",
+    "component": "Sign-in screen and authentication API",
+    "purpose": "Reject an invalid password and keep user at sign-in.",
+    "input": "Enter a verified synthetic member address and an incorrect Penguin Search password. Tap Sign in.",
+    "expected": "Login is denied and student navigation stays closed.",
+    "actual": "The backend returned 401. The screen displayed “Unable to sign in. Check your verified YSU email and Penguin Search password.” My reports was absent.",
+    "status": "Pass",
+    "screenshot": "02-invalid-login.png"
+  },
+  {
+    "id": "UI-2",
+    "component": "Approved handoff and private messages",
+    "purpose": "Arrange a meetup from the app.",
+    "input": "Sign in as the synthetic claimant, open Messages and the approved Found blue bottle conversation. Send “The student center entrance at 2 works for me.”",
+    "expected": "The authenticated claimant’s message appears in the correct conversation.",
+    "actual": "The send returned 201, the chat refresh returned 200, and the sentence appeared alongside the existing two-way conversation.",
+    "status": "Pass",
+    "screenshot": "03-claim-chat.png"
+  },
+  {
+    "id": "UI-3",
+    "component": "Student reports, admin moderation, and owner feedback",
+    "purpose": "Review a flag from the phone interface and restore visibility.",
+    "input": "Flag Course notebook for personal information. Sign in using the separate admin password and hide with a reason. Switch to the owner and open My reports. Restore in administrator view. Check the campus feed as the student.",
+    "expected": "Hidden item leaves the campus feed, owner sees reason, restoration reopens visibility and creates a second Activity record.",
+    "actual": "Flag returned 201. Both moderation decisions returned 200. Owner saw “Hidden from campus reports” and “Please cover the identifying information.” Activity contained two Course notebook entries. The member could see the report again.",
+    "status": "Pass",
+    "screenshots": [
+      "04-review-queue.png",
+      "05-admin-review.png",
+      "06-owner-reason.png",
+      "07-admin-activity.png"
+    ]
+  }
+]

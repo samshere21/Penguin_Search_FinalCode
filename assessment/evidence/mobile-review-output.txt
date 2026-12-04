@@ -1,0 +1,10 @@
+Production Express HTTP and native PostgreSQL 17.12; migrations 001–015; controlled local mail transport; synthetic accounts; image processing with Sharp.
+Test mailbox accepted a verification message (SMTP captured locally).
+00:00 +0: loading verification/mobile_scenarios.dart
+00:00 +0: (setUpAll)
+00:00 +0: Final mobile paths use production Flutter, Express and PostgreSQL
+PASS UI-1 • invalid sign-in stayed at login; HTTP 401 and sign-in error.
+PASS UI-2 • member opened the approved bottle thread, sent a meetup reply, and saw it in the thread.
+PASS UI-3 • student flag → admin hide → owner sees reason → admin restore → two Activity records → report visible to student.
+00:10 +1: (tearDownAll)
+00:10 +1: All tests passed!

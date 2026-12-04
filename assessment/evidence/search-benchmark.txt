@@ -1,0 +1,11 @@
+Penguin Search search benchmark | local loopback HTTP | PostgreSQL 17.12 | Node v24.22.3
+10,000 active synthetic listings and image metadata rows; 10 verified users; 10 concurrent requests; 6 warmups excluded; 5 database connections.
+Query | rows per response | timed requests | median ms | p95 ms | max ms
+no match | 0 | 10 | 17.5 | 60.5 | 60.5
+unique title fragment | 1 | 10 | 24.4 | 60.2 | 60.2
+keyword | 2500 | 10 | 62.6 | 171.9 | 171.9
+category and place | 834 | 10 | 51.7 | 166.5 | 166.5
+keyword, type, category, place, date | 60 | 10 | 26.6 | 62.9 | 62.9
+all active listings | 10000 | 10 | 219.4 | 267.7 | 267.7
+Overall | 60 timed | 0 errors | p50 54.9 ms | p95 236.2 ms | max 267.7 ms | over 2 s: 0 | over 3 s: 0
+Loopback HTTP client starting fetch to full JSON receipt and decode. Excludes fixture setup, login, photo bytes, device rendering, campus network and pre-run queries.
