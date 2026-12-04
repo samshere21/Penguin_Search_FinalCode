@@ -1,0 +1,25 @@
+-- Fresh installations only. Do not rerun after migrations are installed.
+\set ON_ERROR_STOP on
+
+\ir migrations/001_create_users_and_listings.sql
+\ir migrations/002_backend_permissions.sql
+\ir migrations/003_listing_details_and_images.sql
+\ir migrations/004_claims.sql
+\ir migrations/005_claim_review.sql
+\ir migrations/006_return_confirmation.sql
+\ir migrations/007_database_indexes.sql
+\ir migrations/008_data_validation.sql
+\ir migrations/009_email_password_auth.sql
+\ir migrations/010_login_sessions.sql
+\ir migrations/011_claim_messages.sql
+\ir migrations/012_lost_responses.sql
+\ir migrations/013_message_read_receipts.sql
+\ir migrations/014_administrator_passwords.sql
+\ir migrations/015_report_moderation.sql
+
+\ir checks/verify_setup.sql
+\ir checks/test_return_confirmation.sql
+\ir checks/test_data_validation.sql
+\ir checks/test_email_password_auth.sql
+
+\echo PASS: installation and checks completed.
